@@ -41,11 +41,27 @@ export async function POST(req) {
   const { key, value, shared } = await req.json();
   if (!key) return NextResponse.json({ error: "key required" }, { status: 400 });
 
-  const row = { key, value, shared: !!shared, user_id: shared ? user.id : user.id, updated_at: new Date().toISOString() };
-  const { error } = await supabase
+  // Manual upsert: partial unique indexes don't work with PostgREST's
+  // upsert/on_conflict, so try UPDATE first, INSERT if nothing matched.
+  let upd = supabase
     .from("kv_store")
-    .upsert(row, { onConflict: shared ? "key" : "user_id,key" });
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    .update({ value, updated_at: new Date().toISOString() })
+    .eq("key", key)
+    .eq("shared", !!shared);
+  if (!shared) upd = upd.eq("user_id", user.id);
+  const { data: updated, error: updErr } = await upd.select("id");
+  if (updErr) return NextResponse.json({ error: updErr.message }, { status: 500 });
+
+  if (!updated || updated.length === 0) {
+    const { error: insErr } = await supabase.from("kv_store").insert({
+      key,
+      value,
+      shared: !!shared,
+      user_id: user.id,
+    });
+    if (insErr) return NextResponse.json({ error: insErr.message }, { status: 500 });
+  }
+
   return NextResponse.json({ key, value, shared: !!shared });
 }
 
