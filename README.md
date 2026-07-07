@@ -25,7 +25,7 @@ can access it.
    - Host: `smtp.gmail.com`
    - Port: `465`
    - Username: `stockquest.learn@gmail.com`
-   - Password: *the 16-character Gmail App Password you generated*
+   - Password: -
    - Sender email: `stockquest.learn@gmail.com`
    - Sender name: `StockQuest`
 6. Go to **Project Settings → API** and copy these three values (you'll need them in step 3):
