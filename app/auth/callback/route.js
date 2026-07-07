@@ -5,7 +5,7 @@ export async function GET(request) {
   const { searchParams, origin } = new URL(request.url);
   const token_hash = searchParams.get("token_hash");
   const type = searchParams.get("type") || "email";
-  const code = searchParams.get("code");
+  const code = searchParams.get("code"); // fallback, in case the old email template is still cached somewhere
 
   const supabase = createClient();
   let error = null;

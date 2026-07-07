@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 export default function LoginForm() {
   const params = useSearchParams();
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState("idle");
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | denied | error
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
