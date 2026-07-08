@@ -2600,9 +2600,8 @@ export default function StockQuest() {
       <div style={S.app}>
         <FontStyle /><Toast />
         <div style={S.wrap}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+          <div style={{ marginBottom: 12 }}>
             <div style={{ fontSize: 24, fontWeight: 900 }}>{t.toolsTitle}</div>
-            <LangToggle />
           </div>
 
           {/* BADGES */}
@@ -2734,7 +2733,6 @@ export default function StockQuest() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
               <div style={{ fontSize: 22, fontWeight: 900 }}>{t.portfolios}</div>
               <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                <LangToggle />
                 {sim && <button style={{ ...S.smallBtn("#fff"), color: T.sub, border: `2px solid ${T.line}`, boxShadow: `0 3px 0 ${T.line}` }} onClick={() => setTradeView("sim")}>✕</button>}
               </div>
             </div>
@@ -2849,7 +2847,6 @@ export default function StockQuest() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
             <div style={{ fontSize: 21, fontWeight: 900 }}>{t.simTitle}</div>
             <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-              <LangToggle />
               <Pill bg={T.blue}>{fill(t.day, { d: sim.day })}</Pill>
             </div>
           </div>
@@ -3114,7 +3111,6 @@ export default function StockQuest() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
             <div style={{ fontSize: 26, fontWeight: 900, letterSpacing: -0.5 }}>📈 StockQuest</div>
             <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-              <LangToggle />
               <Pill bg={T.bear}>🔥 {progress.streak}</Pill>
               <Pill bg={T.gold} color={T.ink}>⭐ {progress.xp}</Pill>
             </div>
